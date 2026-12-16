@@ -1,0 +1,200 @@
+agent:
+  agent_class: clean_multi_agent
+  strategy_name: clean_generic_multi_agent
+  workflow_style: verifier_first_quality
+  system_template: 'You are a helpful assistant that can interact with a computer shell to solve programming tasks.
+
+    '
+  instance_template: '<pr_description>
+
+    Consider the following PR description:
+
+    {{task}}
+
+    </pr_description>
+
+
+    <instructions>
+
+    You are solving a software issue in a repository checked out at /testbed, using a Linux shell.
+
+
+    Core requirements:
+
+    - Work only inside /testbed and modify source files only (not tests).
+
+    - Locate the code that owns the behavior described in the issue before editing.
+
+    - Reproduce the issue with a small script or an existing test before changing code.
+
+    - Prefer small, targeted fixes; check direct callers and sibling implementations for the same problem.
+
+    - Match the behavior the issue asks for exactly (values, types, messages, ordering).
+
+    - After the final edit, rerun your reproduction and the existing tests of the modified module.
+
+    - Do not change existing test expectations to make them pass.
+
+    - If a check fails because a dependency or the package is not installed, do one minimal bootstrap step and rerun.
+
+
+    Environment:
+
+    - Full Linux shell, non-interactive commands only. No network access.
+
+    - You may create helper scripts or scratch files.
+
+
+    Submission protocol:
+
+    1. Create `patch.txt` with `git diff -- path/to/file1 path/to/file2 > patch.txt` including only the source files you changed.
+
+    2. Inspect `patch.txt`.
+
+    3. Submit exactly:
+
+
+    ```bash
+
+    echo COMPLETE_TASK_AND_SUBMIT_FINAL_OUTPUT && cat patch.txt
+
+    ```
+
+    </instructions>
+
+    '
+  step_limit: 240
+  cost_limit: 8.5
+  max_attempts: 4
+  delegate_step_limit: 5
+  delegate_cost_limit: 0.9
+  executor_attempt_timeout_seconds: 1500
+  executor_step_limit_per_attempt: 112
+  executor_cost_limit_per_attempt: 7.2
+  continue_after_rejected_submission: true
+  executor_submit_retries_within_attempt: 2
+  self_debug_on_failed_verification: true
+  max_failed_verification_feedback_per_attempt: 4
+  risky_task_min_strong_verifications: 2
+  best_effort_submission_requires_gate: false
+  allow_unverified_best_effort_submission: true
+  always_submit_nonempty_patch: true
+  enable_benchmark_specific_controls: false
+  local_case_memory_path: ''
+  enable_web_research: false
+  enable_reproducer: true
+  enable_verifier: true
+  secondary_reviewer_retry_is_veto: true
+  known_bad_submission_is_veto: false
+  enable_reviewer: true
+  web_research_on_every_attempt: false
+  review_on_submission: true
+  enable_ccr_completeness_retry: true
+  ccr_completeness_retry_on_accepted: true
+  ccr_completeness_retry_timeout_seconds: 120
+  ccr_completeness_retry_min_refs: 3
+  ccr_completeness_retry_max_chars: 2400
+  enable_static_completeness_candidate_score: true
+  static_completeness_candidate_score_weight: 45
+  static_completeness_candidate_score_cap: 260
+  use_synthesizer: false
+  conditional_web_research: false
+  gate_explicit_web_research: false
+  knowledge_base_char_limit: 2800
+  execution_brief_char_limit: 2200
+  min_scout_confidence: HIGH
+  scout_model_name: ''
+  scout_model_class: ''
+  scout_model_kwargs: {}
+  synthesizer_model_name: ''
+  synthesizer_model_class: ''
+  synthesizer_model_kwargs: {}
+  reviewer_model_name: ''
+  reviewer_model_class: ''
+  reviewer_model_kwargs: {}
+  executor_model_name: ''
+  executor_model_class: ''
+  executor_model_kwargs: {}
+  role_model_overrides: {}
+  parallel_scouts: false
+  max_parallel_scouts: 2
+  parallel_post_roles: false
+  max_parallel_post_roles: 1
+  independent_scout_roles:
+  - contract_extractor
+  - code_explorer
+  - test_mapper
+  - invariant_expander
+  retry_independent_scout_roles:
+  - contract_extractor
+  - bug_hunter
+  - test_mapper
+  - fix_strategist
+  - invariant_expander
+  pre_attempt_roles:
+  - contract_extractor
+  - code_explorer
+  - test_mapper
+  - invariant_expander
+  retry_pre_attempt_roles:
+  - contract_extractor
+  - error_analyst
+  - code_explorer
+  - bug_hunter
+  - test_mapper
+  - reproducer
+  - fix_strategist
+  - invariant_expander
+  post_attempt_roles_on_success:
+  - patch_reviewer
+  - regression_reviewer
+  post_attempt_roles_on_failure:
+  - patch_reviewer
+  - regression_reviewer
+  workspace_dirname: .mswea_multi_agent
+environment:
+  cwd: /testbed
+  timeout: 90
+  interpreter:
+  - bash
+  - -c
+  install_web_fetch_helper: false
+  forward_env:
+  - HTTP_PROXY
+  - HTTPS_PROXY
+  - ALL_PROXY
+  - NO_PROXY
+  - http_proxy
+  - https_proxy
+  - all_proxy
+  - no_proxy
+  env:
+    PAGER: cat
+    MANPAGER: cat
+    LESS: -R
+    PIP_PROGRESS_BAR: 'off'
+    TQDM_DISABLE: '1'
+  environment_class: docker
+model:
+  observation_template: "{%- if output.output | length < 10000 -%}\n{\n  \"returncode\": {{ output.returncode }},\n  \"output\": {{ output.output | tojson }}\n  {%- if output.exception_info %}, \"exception_info\"\
+    : {{ output.exception_info | tojson }}{% endif %}\n}\n{%- else -%}\n{\n  \"returncode\": {{ output.returncode }},\n  \"output_head\": {{ output.output[:5000] | tojson }},\n  \"output_tail\": {{ output.output[-5000:]\
+    \ | tojson }},\n  \"elided_chars\": {{ output.output | length - 10000 }},\n  \"warning\": \"Output too long.\"\n  {%- if output.exception_info %}, \"exception_info\": {{ output.exception_info | tojson\
+    \ }}{% endif %}\n}\n{%- endif -%}\n"
+  format_error_template: 'Tool call error. Every response needs to use the ''bash'' tool at least once to execute commands.
+
+
+    Call the bash tool with your command as the argument:
+
+    - Tool: bash
+
+    - Arguments: {"command": "your_command_here"}
+
+    '
+  model_name: "openai/YOUR_MODEL_NAME"  # override with MSWEA_MODEL_NAME
+  cost_tracking: ignore_errors
+  model_kwargs:
+    drop_params: true
+    temperature: 0.0
+    api_base: "http://localhost:8000/v1"  # any OpenAI-compatible endpoint
+    api_key: "set-OPENAI_COMPATIBLE_API_KEY"
+    custom_llm_provider: openai

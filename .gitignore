@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.venv/
+runs/
+logs/
+data/
+visual_assets/
+.venv-swb5/
