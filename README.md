@@ -1,10 +1,41 @@
+<div align="center">
+
 # SEER: When Does Runtime Visual Feedback Help Software Repair?
 
-Yuanpeng Tu<sup>1</sup>, Zhe Wang<sup>2</sup>, Yunpeng Chen<sup>3</sup>
+[Yuanpeng Tu](https://yuanpengtu.github.io/)<sup>1</sup>, Zhe Wang<sup>2</sup>, Yunpeng Chen<sup>3</sup>
 
-<sup>1</sup>The University of Hong Kong · <sup>2</sup>University of California, Irvine · <sup>3</sup>National University of Singapore
+<sup>1</sup>The University of Hong Kong &nbsp;·&nbsp; <sup>2</sup>University of California, Irvine &nbsp;·&nbsp; <sup>3</sup>National University of Singapore
 
-[Project page](https://yuanpengtu.github.io/seer/)
+[![Project Page](https://img.shields.io/badge/Project-Page-1f72ff?style=flat-square)](https://yuanpengtu.github.io/seer/)
+[![Supplementary](https://img.shields.io/badge/Supplementary-PDF-b31b1b?style=flat-square)](supplementary.pdf)
+[![Benchmark](https://img.shields.io/badge/SWE--bench-Multimodal-6f42c1?style=flat-square)](https://www.swebench.com/)
+[![License](https://img.shields.io/badge/License-MIT-green?style=flat-square)](LICENSE.md)
+
+</div>
+
+<p align="center"><img src="assets/teaser.png" width="100%"></p>
+
+## 🔥 News
+
+- **[2026/12]** Code and supplementary material are released.
+
+## 💡 TL;DR
+
+A third of the visual issues in SWE-bench Multimodal contain fewer than 60 words; the rest of the specification is in the screenshots. Giving a coding agent the screenshots is not enough: it must also **see what its own patch renders**. SEER adds this render-and-look loop to a text-only agent team and elects among candidates that perceive the issue differently. With the same base model it resolves **59.6%** of the SWE-bench Multimodal test instances with public execution images, against 53.3% for Live-SWE-agent; counting all 517 test instances it resolves **55.3%**, against 37.9% for the best published system.
+
+## 📊 Results at a glance
+
+| SWE-bench M test (480) | vs. Live-SWE-agent | SWE-bench Verified | Sonnet 5.5 with SEER |
+|:---:|:---:|:---:|:---:|
+| **59.6%** | **+6.2** (same model, p < 10<sup>-4</sup>) | **91.2%** (vs. 88.8%, same model) | **38 → 48** (on par with Opus 5.5 Live-SWE-agent, 47) |
+| 55.3% of all 517; best published 37.9% | | | |
+
+<p align="center"><img src="assets/venn.png" width="45%"></p>
+<p align="center"><sub>Perception modes fail on different instances: 293 instances are solved by at least one of three modes.</sub></p>
+
+## 🧭 Method: See · Render · Elect
+
+<p align="center"><img src="assets/framework.png" width="100%"></p>
 
 SEER is a training-free framework for GitHub issues whose specification lies partly in screenshots (SWE-bench Multimodal).
 
@@ -20,7 +51,7 @@ Agents and the judge see only the issue text, the issue images and the repositor
 
 **Live-SWE-agent baseline as run in the paper.** This fork is mini-SWE-agent v2. It applies the configs' `system_template`, `instance_template`, `step_limit` and `cost_limit`, and it ignores their v1-layout `action_observation_template` and `format_error_template`, so Live-SWE-agent's per-step reflection prompt ("Reflect on the previous trajectories…") is not shown. The model runs in mini-SWE-agent v2's default tool-calling mode. This matches the paper's Live-SWE-agent runs, whose stored trajectories contain no reflection prompt, and reproduces the reported baseline; it is Live-SWE-agent's prompts on the mini-SWE-agent v2 scaffold, not the upstream Live-SWE-agent runtime.
 
-## Layout
+## 📦 Layout
 
 | Path | Content |
 |---|---|
