@@ -4,7 +4,7 @@ Yuanpeng Tu<sup>1</sup>, Zhe Wang<sup>2</sup>, Yunpeng Chen<sup>3</sup>
 
 <sup>1</sup>The University of Hong Kong · <sup>2</sup>University of California, Irvine · <sup>3</sup>National University of Singapore
 
-[Project page](https://yuanpengtu.github.io/seer/) · [arXiv](TODO)
+[Project page](https://yuanpengtu.github.io/seer/)
 
 SEER is a training-free framework for GitHub issues whose specification lies partly in screenshots (SWE-bench Multimodal).
 
@@ -141,10 +141,9 @@ The judge is stochastic, so re-running the election can move a few judge-decided
 ## Citation
 
 ```bibtex
-@article{tu2026seer,
+@misc{tu2026seer,
   title   = {SEER: When Does Runtime Visual Feedback Help Software Repair?},
   author  = {Tu, Yuanpeng and Wang, Zhe and Chen, Yunpeng},
-  journal = {arXiv preprint arXiv:TODO},
   year    = {2026}
 }
 ```
