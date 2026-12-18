@@ -6,6 +6,7 @@
 
 <sup>1</sup>The University of Hong Kong &nbsp;·&nbsp; <sup>2</sup>University of California, Irvine &nbsp;·&nbsp; <sup>3</sup>National University of Singapore
 
+[![Paper](https://img.shields.io/badge/Paper-ResearchGate-00ccbb?style=flat-square)](https://www.researchgate.net/publication/419454096_SEER_When_Does_Runtime_Visual_Feedback_Help_Software_Repair)
 [![Project Page](https://img.shields.io/badge/Project-Page-1f72ff?style=flat-square)](https://yuanpengtu.github.io/seer/)
 [![Supplementary](https://img.shields.io/badge/Supplementary-PDF-b31b1b?style=flat-square)](supplementary.pdf)
 [![Benchmark](https://img.shields.io/badge/SWE--bench-Multimodal-6f42c1?style=flat-square)](https://www.swebench.com/)
@@ -17,6 +18,7 @@
 
 ## 🔥 News
 
+- **[2026/12]** The paper is available on [ResearchGate](https://www.researchgate.net/publication/419454096_SEER_When_Does_Runtime_Visual_Feedback_Help_Software_Repair).
 - **[2026/12]** Code and supplementary material are released.
 
 ## 💡 TL;DR
@@ -175,6 +177,7 @@ The judge is stochastic, so re-running the election can move a few judge-decided
 @misc{tu2026seer,
   title   = {SEER: When Does Runtime Visual Feedback Help Software Repair?},
   author  = {Tu, Yuanpeng and Wang, Zhe and Chen, Yunpeng},
-  year    = {2026}
+  year    = {2026},
+  url     = {https://www.researchgate.net/publication/419454096_SEER_When_Does_Runtime_Visual_Feedback_Help_Software_Repair}
 }
 ```
